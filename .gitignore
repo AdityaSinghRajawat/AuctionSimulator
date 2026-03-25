@@ -1,0 +1,15 @@
+# Build artifacts
+bin/
+
+# Auction output (generated at runtime)
+output/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

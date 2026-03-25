@@ -1,0 +1,18 @@
+services:
+  simulator:
+    build: .
+    container_name: auction-simulator
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"       # Standardize to 2 vCPUs
+          memory: 512M      # Standardize to 512MB RAM
+    environment:
+      - CONCURRENT_AUCTIONS=40
+      - BIDDERS_PER_AUCTION=100
+      - AUCTION_TIMEOUT=2s
+      - OUTPUT_DIR=/app/output
+      - GOMAXPROCS=2        # Go scheduler: use only 2 OS threads
+      - GOMEMLIMIT=450MiB   # Go GC: soft limit below Docker hard limit
+    volumes:
+      - ./output:/app/output  # Mount output directory for viewing results on host
